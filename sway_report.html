@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adapting Communication Styles | WBUS1020</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy-dark: #0f1535;
+    --teal: #028090;
+    --teal-light: #00A896;
+    --ice: #CADCFC;
+    --cream: #F8F6F1;
+    --sand: #EDE8DF;
+    --gold: #C9A84C;
+    --coral: #E05C5C;
+    --white: #FFFFFF;
+    --dark: #1a1a2e;
+    --grey: #64748B;
+    --light-grey: #f0f4f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.1s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 3px; left: 0; right: 0;
+    background: rgba(30, 39, 97, 0.97);
+    backdrop-filter: blur(12px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(202,220,252,0.15);
+  }
+
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ice);
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(202,220,252,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 40%, rgba(2,128,144,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 60%, rgba(30,39,97,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 60% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(202,220,252,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(202,220,252,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    border: 1px solid rgba(0,168,150,0.35);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 900px;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal-light);
+  }
+
+  .hero-sub {
+    color: var(--ice);
+    font-size: 1.1rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin-top: 1.5rem;
+    line-height: 1.7;
+    opacity: 0.8;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-item .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-light);
+  }
+
+  .hero-meta-item .lbl {
+    font-size: 0.7rem;
+    color: var(--ice);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(202,220,252,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    animation: bounce 2s ease infinite;
+  }
+
+  .scroll-cue::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(202,220,252,0.4), transparent);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    color: var(--grey);
+    line-height: 1.8;
+    max-width: 680px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    margin: 0 auto;
+    max-width: 400px;
+  }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .stat-card:hover { transform: translateY(-6px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .stat-card:nth-child(1)::before { background: var(--coral); }
+  .stat-card:nth-child(2)::before { background: var(--teal-light); }
+  .stat-card:nth-child(3)::before { background: var(--gold); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-card:nth-child(1) .stat-number { color: var(--coral); }
+  .stat-card:nth-child(2) .stat-number { color: var(--teal-light); }
+  .stat-card:nth-child(3) .stat-number { color: var(--gold); }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ice);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-desc {
+    font-size: 0.78rem;
+    color: rgba(202,220,252,0.55);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ── PULLQUOTE ── */
+  .pullquote {
+    background: linear-gradient(135deg, var(--navy), #142558);
+    border-left: 4px solid var(--teal-light);
+    border-radius: 0 16px 16px 0;
+    padding: 2.5rem 3rem;
+    margin: 3rem 0;
+    position: relative;
+  }
+
+  .pullquote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--teal);
+    opacity: 0.25;
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    line-height: 1;
+  }
+
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ice);
+    line-height: 1.7;
+    font-style: italic;
+    position: relative;
+  }
+
+  .pullquote cite {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal-light);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    font-style: normal;
+  }
+
+  /* ── THREE FACTORS ── */
+  .factors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .factor-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(30,39,97,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .factor-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(30,39,97,0.15); }
+
+  .factor-header {
+    background: var(--navy);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .factor-icon {
+    font-size: 1.5rem;
+  }
+
+  .factor-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.1rem;
+  }
+
+  .factor-body {
+    padding: 1.5rem;
+  }
+
+  .factor-body ul {
+    list-style: none;
+  }
+
+  .factor-body ul li {
+    font-size: 0.88rem;
+    color: var(--grey);
+    padding: 0.4rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--sand);
+  }
+  .factor-body ul li:last-child { border-bottom: none; }
+
+  .factor-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+
+  /* ── 4 STYLES ── */
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .style-card {
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .style-card:hover { transform: scale(1.02); }
+
+  .style-card:nth-child(1) { background: linear-gradient(135deg, #0f1f5c, #1E2761); }
+  .style-card:nth-child(2) { background: linear-gradient(135deg, #7b1f1f, #a63232); }
+  .style-card:nth-child(3) { background: linear-gradient(135deg, #01535e, #028090); }
+  .style-card:nth-child(4) { background: linear-gradient(135deg, #6b4e00, #c9a84c); }
+
+  .style-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .style-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .style-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .style-how {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  .style-how strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── STRATEGIES ── */
+  .strategies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .strategy-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 8px rgba(30,39,97,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .strategy-row:hover { transform: translateX(6px); box-shadow: 0 4px 20px rgba(30,39,97,0.12); }
+
+  .strategy-num {
+    width: 40px; height: 40px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--white);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .strategy-content h4 {
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .strategy-content p {
+    color: var(--grey);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* ── CHALLENGES TABLE ── */
+  .challenges-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(30,39,97,0.1);
+  }
+
+  .challenges-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .challenges-table th:first-child {
+    background: var(--coral);
+    color: var(--white);
+    width: 40%;
+  }
+
+  .challenges-table th:last-child {
+    background: var(--teal);
+    color: var(--white);
+  }
+
+  .challenges-table td {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    vertical-align: top;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .challenges-table tr:last-child td { border-bottom: none; }
+
+  .challenges-table tr:nth-child(odd) td { background: var(--white); }
+  .challenges-table tr:nth-child(even) td { background: #f8fafb; }
+
+  .challenges-table td:first-child {
+    font-weight: 600;
+    color: var(--coral);
+  }
+
+  /* ── COMPARISON ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 3rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(30,39,97,0.1);
+  }
+
+  .compare-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .compare-header {
+    padding: 1.25rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .compare-col:first-child .compare-header {
+    background: var(--teal);
+    color: var(--white);
+  }
+
+  .compare-col:last-child .compare-header {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .compare-label-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .compare-label-header {
+    background: var(--sand);
+    padding: 1.25rem 0.5rem;
+  }
+
+  .compare-cell {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.5;
+    border-bottom: 1px solid var(--sand);
+  }
+  .compare-cell:last-child { border-bottom: none; }
+
+  .compare-col:first-child .compare-cell { background: #e8f7f8; }
+  .compare-col:last-child .compare-cell { background: #eef1f9; }
+
+  .compare-label-col .compare-cell {
+    background: var(--sand);
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    font-weight: 600;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 0.25rem;
+  }
+
+  /* ── VIDEO EMBED ── */
+  .video-section {
+    background: var(--navy);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 3rem 0;
+  }
+
+  .video-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(202,220,252,0.15);
+  }
+
+  .video-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .video-header p {
+    color: rgba(202,220,252,0.5);
+    font-size: 0.82rem;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ── INFOGRAPHIC ── */
+  .infographic {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin: 3rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .infographic::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(2,128,144,0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .infographic h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+    flex-wrap: wrap;
+    row-gap: 1.5rem;
+  }
+
+  .flow-step {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(202,220,252,0.2);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    width: 145px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .flow-step:hover { background: rgba(2,128,144,0.25); }
+
+  .flow-step .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--teal-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .flow-step .step-icon { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+
+  .flow-step h4 {
+    font-size: 0.85rem;
+    color: var(--white);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .flow-arrow {
+    color: var(--teal-light);
+    font-size: 1.5rem;
+    padding: 0 0.25rem;
+    opacity: 0.6;
+  }
+
+  /* ── TAKEAWAYS ── */
+  .takeaways-section {
+    background: var(--navy);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .takeaways-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(2,128,144,0.2), transparent);
+  }
+
+  .takeaways-section .section-title { color: var(--white); }
+  .takeaways-section .section-label { color: var(--teal-light); }
+  .takeaways-section .section-intro { color: rgba(202,220,252,0.7); }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .takeaway-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(202,220,252,0.12);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+  }
+  .takeaway-card:hover { background: rgba(2,128,144,0.18); transform: translateY(-4px); }
+  .takeaway-card:nth-child(4), .takeaway-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .takeaway-icon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+
+  .takeaway-card p {
+    font-size: 0.88rem;
+    color: rgba(202,220,252,0.8);
+    line-height: 1.65;
+  }
+
+  /* ── REFERENCES ── */
+  .references-section {
+    background: var(--sand);
+    padding: 5rem 2rem;
+  }
+
+  .references-section .section-title { color: var(--navy); }
+
+  .ref-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ref-item {
+    display: block;
+    background: var(--white);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.25rem;
+    font-size: 0.83rem;
+    color: var(--grey);
+    line-height: 1.6;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ref-item:hover {
+    border-color: var(--gold);
+    background: #fffdf5;
+    transform: translateX(4px);
+    color: var(--dark);
+  }
+  .ref-item em { font-style: italic; }
+  .ref-item a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+  .ref-item a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(202,220,252,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(202,220,252,0.08);
+  }
+
+  /* ── FULL-WIDTH BAND ── */
+  .band {
+    background: var(--teal);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .band p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .band cite {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.75rem;
+    letter-spacing: 0.1em;
+    font-style: normal;
+  }
+
+  /* ── LINK CARDS ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .link-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-decoration: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    box-shadow: 0 2px 12px rgba(30,39,97,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--sand);
+  }
+  .link-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(30,39,97,0.14); }
+
+  .link-card-icon {
+    width: 36px; height: 36px;
+    background: var(--light-grey);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .link-card-text h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+  }
+
+  .link-card-text p {
+    font-size: 0.75rem;
+    color: var(--grey);
+    line-height: 1.4;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .stats-grid, .factors-grid, .takeaways-grid { grid-template-columns: 1fr; }
+    .styles-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .hero-meta { flex-wrap: wrap; justify-content: center; }
+    .flow-steps { flex-direction: column; align-items: center; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">WBUS1020 &nbsp;·&nbsp; Business Communication &nbsp;·&nbsp; Term 1, 2026</span>
+  <ul class="nav-links">
+    <li><a href="#why">Why It Matters</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#styles">Styles</a></li>
+    <li><a href="#strategies">Strategies</a></li>
+    <li><a href="#compare">Sway vs Oral</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <span class="hero-tag">Interactive Digital Report &nbsp;·&nbsp; WBUS1020</span>
+  <h1>How Can Professionals Adapt Their <em>Communication Style</em> to Different Audiences?</h1>
+  <p class="hero-sub">Exploring the strategies, frameworks, and mindsets that enable effective communication across every professional context.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="val">86%</div><div class="lbl">Workplace failures from poor comms</div></div>
+    <div class="hero-meta-item"><div class="val">4</div><div class="lbl">Core communication styles</div></div>
+    <div class="hero-meta-item"><div class="val">5</div><div class="lbl">Practical adaptation strategies</div></div>
+    <div class="hero-meta-item"><div class="val">8</div><div class="lbl">Peer-reviewed & credible sources</div></div>
+  </div>
+  <div class="scroll-cue">SCROLL TO EXPLORE</div>
+</div>
+
+<!-- SECTION 1: WHY IT MATTERS -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-label">01 &nbsp;·&nbsp; The Business Case</div>
+    <h2 class="section-title">Why Communication Adaptation Matters</h2>
+    <p class="section-intro">In professional environments, how you communicate is just as important as what you communicate. The ability to adapt your message to different audiences is a critical competency — and the research is unambiguous about the consequences of getting it wrong.</p>
+  </div>
+
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <div class="stat-number">86%</div>
+      <div class="stat-label">of Workplace Failures</div>
+      <div class="stat-desc">are caused by poor collaboration and communication (Niagara Institute, 2023)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">29%</div>
+      <div class="stat-label">of Project Failures</div>
+      <div class="stat-desc">stem directly from inadequate communication (Project Management Institute)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">70%</div>
+      <div class="stat-label">Higher Engagement</div>
+      <div class="stat-desc">when leaders communicate clearly and adapt to their team's needs (France Coaching, 2025)</div>
+    </div>
+  </div>
+
+  <div class="pullquote reveal">
+    <p>Knowing your personal communication style and adapting it to the needs of your audience plays a critical role in how effective you are as a leader, and helps avoid misunderstandings while keeping teams operating at peak effectiveness.</p>
+    <cite>— Harvard Division of Continuing Education (2025)</cite>
+  </div>
+
+  <div class="reveal">
+    <p style="font-size:1rem; color:var(--grey); line-height:1.8; max-width:700px;">Communication is not a static skill. Every audience brings different levels of expertise, cultural norms, emotional states, and expectations. Professionals who recognise this and adjust accordingly consistently outperform those who apply a one-size-fits-all approach (Fleximize, n.d.). This report explores the frameworks, styles, and practical strategies that enable that adaptation.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO SECTION -->
+<section style="padding-top:2rem;">
+  <div class="reveal">
+    <div class="video-section">
+      <div class="video-header">
+        <h3>📺 &nbsp; What Is Audience Adaptation?</h3>
+        <p>Watch this short explainer on tailoring communication for different professional contexts</p>
+      </div>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/HAnw168huqA" title="Communication Adaptation" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: UNDERSTANDING YOUR AUDIENCE -->
+<section id="audience">
+  <div class="reveal">
+    <div class="section-label">02 &nbsp;·&nbsp; Audience Analysis</div>
+    <h2 class="section-title">Understanding Your Audience</h2>
+    <p class="section-intro">Before any communication, effective professionals analyse three key factors to ensure their message lands correctly. According to McGee et al. (2020) from the National Academies of Sciences, tailoring communication requires considering the audience, the purpose, and the format.</p>
+  </div>
+
+  <div class="factors-grid reveal">
+    <div class="factor-card">
+      <div class="factor-header">
+        <span class="factor-icon">👥</span>
+        <h3>The Audience</h3>
+      </div>
+      <div class="factor-body">
+        <ul>
+          <li>Who are they? Age, background, expertise level</li>
+          <li>What do they already know about the topic?</li>
+          <li>What are their values and expectations?</li>
+          <li>Are they clients, colleagues, or senior leaders?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="factor-card">
+      <div class="factor-header">
+        <span class="factor-icon">🎯</span>
+        <h3>The Purpose</h3>
+      </div>
+      <div class="factor-body">
+        <ul>
+          <li>What outcome do you need from this communication?</li>
+          <li>Are you informing, persuading, or directing?</li>
+          <li>What must the audience do after receiving the message?</li>
+          <li>Match your tone and formality to your goal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="factor-card">
+      <div class="factor-header">
+        <span class="factor-icon">📱</span>
+        <h3>The Format</h3>
+      </div>
+      <div class="factor-body">
+        <ul>
+          <li>Email, meeting, presentation, or written report?</li>
+          <li>Choose the medium that suits audience needs</li>
+          <li>Consider accessibility and engagement factors</li>
+          <li>Digital vs face-to-face: different expectations apply</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="infographic reveal">
+    <h3>The Audience Analysis Process</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="step-num">STEP 01</span>
+        <span class="step-icon">🔍</span>
+        <h4>Research Your Audience</h4>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="step-num">STEP 02</span>
+        <span class="step-icon">🎯</span>
+        <h4>Define Your Purpose</h4>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="step-num">STEP 03</span>
+        <span class="step-icon">✏️</span>
+        <h4>Draft Your Message</h4>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="step-num">STEP 04</span>
+        <span class="step-icon">📤</span>
+        <h4>Choose the Right Channel</h4>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="step-num">STEP 05</span>
+        <span class="step-icon">🔄</span>
+        <h4>Seek Feedback & Adapt</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <p>"Adapting your communication style means tailoring the content, tone, and delivery method of your message to suit the audience's preferences, expectations, and situation."</p>
+  <cite>— Fleximize (n.d.)</cite>
+</div>
+
+<!-- SECTION 3: THE 4 STYLES -->
+<section id="styles">
+  <div class="reveal">
+    <div class="section-label">03 &nbsp;·&nbsp; Communication Styles</div>
+    <h2 class="section-title">The Four Core Communication Styles</h2>
+    <p class="section-intro">The Colin James Method (2025) identifies four communication styles that professionals gravitate toward. Identifying your audience's style — and adjusting your own — is the foundation of effective adaptation. Abed et al. (2023) confirm that skilled communicators switch between styles fluidly based on context.</p>
+  </div>
+
+  <div class="styles-grid reveal">
+    <div class="style-card">
+      <span class="style-emoji">📊</span>
+      <h3>Analytical</h3>
+      <span class="style-tag">Data-driven · Logical · Detail-focused</span>
+      <div class="style-how"><strong>How to adapt:</strong> Use facts, figures, and structured arguments. Provide evidence for every claim. Avoid vague generalisations and emotional appeals — this audience wants proof.</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">💡</span>
+      <h3>Intuitive</h3>
+      <span class="style-tag">Big-picture · Creative · Concept-driven</span>
+      <div class="style-how"><strong>How to adapt:</strong> Lead with the headline and the outcome. Summarise key ideas upfront and keep detail minimal. This audience wants the vision first, not the methodology.</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">⚙️</span>
+      <h3>Functional</h3>
+      <span class="style-tag">Process-oriented · Methodical · Step-by-step</span>
+      <div class="style-how"><strong>How to adapt:</strong> Use timelines, checklists, and sequential instructions. Be thorough and systematic. This audience wants to know the process, not just the outcome.</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🤝</span>
+      <h3>Personal</h3>
+      <span class="style-tag">Relationship-focused · Empathetic · Collaborative</span>
+      <div class="style-how"><strong>How to adapt:</strong> Build rapport before diving into content. Use warm, inclusive language and acknowledge how decisions affect people. Connection precedes content.</div>
+    </div>
+  </div>
+
+  <div class="reveal" style="background:var(--white); border-radius:16px; padding:2rem; box-shadow:0 2px 20px rgba(30,39,97,0.08);">
+    <h3 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:1rem; font-size:1.2rem;">📌 Key Research Finding</h3>
+    <p style="color:var(--grey); line-height:1.8; font-size:0.95rem;">Abed et al. (2023) found in their peer-reviewed study published in the <em>International Journal of Environmental Research and Public Health</em> that adaptable, positive communication styles — particularly the ability to switch between styles based on context — are directly associated with greater professional growth and job satisfaction. Professionals who remain fixed in a single style are less effective across diverse workplace settings.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: STRATEGIES + CHALLENGES -->
+<section id="strategies">
+  <div class="reveal">
+    <div class="section-label">04 &nbsp;·&nbsp; Practical Application</div>
+    <h2 class="section-title">Strategies for Adapting Communication</h2>
+    <p class="section-intro">Understanding styles is only the first step. The following five evidence-based strategies, drawn from Harvard DCE (2025), Group Sixty (2021), and Windon (2022), provide a practical framework for putting adaptation into action.</p>
+  </div>
+
+  <div class="strategies-list reveal">
+    <div class="strategy-row">
+      <div class="strategy-num">01</div>
+      <div class="strategy-content">
+        <h4>Observe Before You Speak</h4>
+        <p>Before delivering any message, listen and watch your audience. Pay attention to how they communicate with others, what questions they ask, and how they respond to information. This gives you valuable data to calibrate your approach.</p>
+      </div>
+    </div>
+    <div class="strategy-row">
+      <div class="strategy-num">02</div>
+      <div class="strategy-content">
+        <h4>Adjust Your Vocabulary</h4>
+        <p>Use technical language with domain experts — it signals competence. Switch to plain, accessible language with general audiences — it signals respect. The same concept should be communicated very differently depending on who is in the room.</p>
+      </div>
+    </div>
+    <div class="strategy-row">
+      <div class="strategy-num">03</div>
+      <div class="strategy-content">
+        <h4>Match the Level of Formality</h4>
+        <p>Senior executives and clients typically expect formal, structured communication. Peer colleagues may respond better to a more conversational tone. Mismatching formality levels can undermine trust and credibility even when the content is strong.</p>
+      </div>
+    </div>
+    <div class="strategy-row">
+      <div class="strategy-num">04</div>
+      <div class="strategy-content">
+        <h4>Use Active Feedback Loops</h4>
+        <p>Ask questions during and after communication to check understanding. Adjust your approach in real time if you notice confusion, disengagement, or misalignment. Effective communication is a dialogue, not a monologue.</p>
+      </div>
+    </div>
+    <div class="strategy-row">
+      <div class="strategy-num">05</div>
+      <div class="strategy-content">
+        <h4>Choose the Right Channel</h4>
+        <p>Email is ideal for formal records and complex written information. In-person conversation works best for sensitive topics or situations requiring nuance. Matching channel to context prevents misunderstandings and signals emotional intelligence (Windon, 2022).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="reveal" style="margin-top:4rem;">
+    <div class="section-label" style="margin-bottom:0.75rem;">04b &nbsp;·&nbsp; Common Pitfalls</div>
+    <h2 class="section-title">Challenges & Solutions</h2>
+    <p class="section-intro" style="margin-bottom:2rem;">Even skilled communicators encounter recurring pitfalls. Recognising and addressing them proactively is a hallmark of professional communication competence.</p>
+  </div>
+
+  <table class="challenges-table reveal">
+    <thead>
+      <tr>
+        <th>⚠ Challenge</th>
+        <th>✓ Solution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Assuming one style fits all audiences</td>
+        <td>Actively observe and adjust — no two audiences are identical. Build a habit of audience analysis before every significant communication.</td>
+      </tr>
+      <tr>
+        <td>Cultural misunderstandings in diverse teams</td>
+        <td>Research your audience's cultural norms around directness, hierarchy, and formality. What reads as confident in one culture may seem aggressive in another (Harvard DCE, 2025).</td>
+      </tr>
+      <tr>
+        <td>Information overload — saying too much</td>
+        <td>Lead with your key message and let the audience pull more detail if needed. Structure information using the "pyramid principle" — conclusion first, support second.</td>
+      </tr>
+      <tr>
+        <td>Over-reliance on jargon and technical language</td>
+        <td>Test your message on someone outside your field before delivering it broadly. If they can't understand it, neither will a mixed audience.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 5: SWAY VS ORAL -->
+<section id="compare">
+  <div class="reveal">
+    <div class="section-label">05 &nbsp;·&nbsp; Reflection</div>
+    <h2 class="section-title">Sway Report vs Oral Presentation</h2>
+    <p class="section-intro">This project itself is an exercise in communication adaptation. We produced the same content in two very different formats — and each required fundamentally different design and communication decisions.</p>
+  </div>
+
+  <div class="compare-grid reveal">
+    <div class="compare-col">
+      <div class="compare-header">📄 &nbsp; Digital Sway Report</div>
+      <div class="compare-cell">Self-paced, independent reader — scrolls at their own pace</div>
+      <div class="compare-cell">Formal written language, structured and detailed</div>
+      <div class="compare-cell">Text, images, video, infographics, external links</div>
+      <div class="compare-cell">Delayed — comments, views, clicks</div>
+      <div class="compare-cell">1,200–1,500 words; deep exploration possible</div>
+    </div>
+    <div class="compare-label-col">
+      <div class="compare-label-header"></div>
+      <div class="compare-cell">Audience</div>
+      <div class="compare-cell">Tone</div>
+      <div class="compare-cell">Media</div>
+      <div class="compare-cell">Feedback</div>
+      <div class="compare-cell">Depth</div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header">🎙 &nbsp; Oral Presentation</div>
+      <div class="compare-cell">Live, interactive group — real-time engagement required</div>
+      <div class="compare-cell">Conversational, dynamic, adapted in real-time</div>
+      <div class="compare-cell">Voice, body language, eye contact, slides</div>
+      <div class="compare-cell">Immediate — questions, nods, expressions</div>
+      <div class="compare-cell">5–6 minutes; summary-focused, key points only</div>
+    </div>
+  </div>
+
+  <div class="pullquote reveal">
+    <p>Both modes require audience awareness — the medium changes, but the fundamental need to understand and adapt to your audience does not. Every communication decision, whether choosing a font or adjusting your speaking pace, reflects the same underlying principle.</p>
+    <cite>— Group Reflection, WBUS1020 Project Team</cite>
+  </div>
+</section>
+
+<!-- FURTHER READING LINKS -->
+<section style="padding-top:0;">
+  <div class="reveal">
+    <div class="section-label">Further Reading</div>
+    <h2 class="section-title" style="font-size:1.6rem;">Explore the Research</h2>
+    <div class="links-grid">
+      <a class="link-card" href="https://professional.dce.harvard.edu/blog/is-your-workplace-communication-style-as-effective-as-it-could-be/" target="_blank">
+        <div class="link-card-icon">🎓</div>
+        <div class="link-card-text"><h4>Harvard DCE — Communication Styles</h4><p>Is your workplace communication as effective as it could be?</p></div>
+      </a>
+      <a class="link-card" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7566313/" target="_blank">
+        <div class="link-card-icon">🔬</div>
+        <div class="link-card-text"><h4>McGee et al. (2020) — PMC</h4><p>Tailoring scientific communications for audience and narrative</p></div>
+      </a>
+      <a class="link-card" href="https://doi.org/10.3390/ijerph20020910" target="_blank">
+        <div class="link-card-icon">📄</div>
+        <div class="link-card-text"><h4>Abed et al. (2023) — IJERPH</h4><p>Interpersonal communication style and professional growth</p></div>
+      </a>
+      <a class="link-card" href="https://www.niagarainstitute.com/blog/workplace-communication-statistics" target="_blank">
+        <div class="link-card-icon">📊</div>
+        <div class="link-card-text"><h4>Niagara Institute (2023)</h4><p>Global workplace communication statistics survey</p></div>
+      </a>
+      <a class="link-card" href="https://colinjamesmethod.com/adapt-your-communication-skills/" target="_blank">
+        <div class="link-card-icon">💡</div>
+        <div class="link-card-text"><h4>Colin James Method (2025)</h4><p>How to adapt your communication skills for influence</p></div>
+      </a>
+      <a class="link-card" href="https://extension.psu.edu/effective-communication-in-the-workplace" target="_blank">
+        <div class="link-card-icon">🏛️</div>
+        <div class="link-card-text"><h4>Windon (2022) — Penn State</h4><p>Effective communication in the workplace</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TAKEAWAYS -->
+<div class="takeaways-section">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div class="section-label reveal">Key Takeaways</div>
+    <h2 class="section-title reveal" style="margin-bottom:0.75rem;">What We've Learned</h2>
+    <p class="section-intro reveal" style="margin-bottom:2.5rem;">The evidence is clear: communication adaptation is not optional in professional settings — it is a foundational competency that directly impacts outcomes, relationships, and career success.</p>
+    <div class="takeaways-grid reveal">
+      <div class="takeaway-card">
+        <span class="takeaway-icon">📉</span>
+        <p>Poor communication causes <strong style="color:var(--teal-light)">86% of workplace failures</strong> — making adaptation a direct business imperative, not just a soft skill.</p>
+      </div>
+      <div class="takeaway-card">
+        <span class="takeaway-icon">🔍</span>
+        <p>Effective adaptation starts with <strong style="color:var(--teal-light)">analysing your audience</strong> — their knowledge, purpose, and preferred format — before every communication.</p>
+      </div>
+      <div class="takeaway-card">
+        <span class="takeaway-icon">🔄</span>
+        <p>The <strong style="color:var(--teal-light)">four communication styles</strong> — analytical, intuitive, functional, and personal — provide a practical framework for tailoring any message.</p>
+      </div>
+      <div class="takeaway-card">
+        <span class="takeaway-icon">🌍</span>
+        <p><strong style="color:var(--teal-light)">Cultural awareness</strong> is essential in today's diverse workplaces — norms around directness, hierarchy, and formality vary significantly.</p>
+      </div>
+      <div class="takeaway-card">
+        <span class="takeaway-icon">💬</span>
+        <p>Whether writing a digital report or presenting live, the core principle remains: <strong style="color:var(--teal-light)">meet your audience where they are.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCES -->
+<div class="references-section" id="references">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-label">Sources</div>
+    <h2 class="section-title">Reference List</h2>
+    <p style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--grey); margin-bottom:2rem; letter-spacing:0.05em;">APA 7TH EDITION</p>
+    <div class="ref-list">
+      <a class="ref-item" href="https://doi.org/10.3390/ijerph20020910" target="_blank">Abed, L.G., Abed, M.G., &amp; Shackelford, T.K. (2023). Interpersonal communication style and professional growth among Saudi Arabian employees. <em>International Journal of Environmental Research and Public Health, 20</em>(2), 910. https://doi.org/10.3390/ijerph20020910 ↗</a>
+      <a class="ref-item" href="https://colinjamesmethod.com/adapt-your-communication-skills/" target="_blank">Colin James Method. (2025). <em>Gaining influence: How to adapt your communication skills.</em> https://colinjamesmethod.com/adapt-your-communication-skills/ ↗</a>
+      <a class="ref-item" href="https://fleximize.com/articles/000592/communication-styles" target="_blank">Fleximize. (n.d.). <em>Adapting communication styles to different audiences.</em> https://fleximize.com/articles/000592/communication-styles ↗</a>
+      <a class="ref-item" href="https://www.groupsixty.com/ideas-blog/2019/1/4/the-best-leaders-tailor-their-communications-style-for-impact" target="_blank">Group Sixty. (2021). <em>Why great leaders adapt their communication style to their audience.</em> https://www.groupsixty.com/ideas-blog/... ↗</a>
+      <a class="ref-item" href="https://professional.dce.harvard.edu/blog/is-your-workplace-communication-style-as-effective-as-it-could-be/" target="_blank">Harvard Division of Continuing Education. (2025). <em>Is your workplace communication style as effective as it could be?</em> https://professional.dce.harvard.edu/blog/... ↗</a>
+      <a class="ref-item" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7566313/" target="_blank">McGee, A., et al. (2020). Tailoring scientific communications for audience and research narrative. <em>PMC / National Academies of Sciences.</em> https://pmc.ncbi.nlm.nih.gov/articles/PMC7566313/ ↗</a>
+      <a class="ref-item" href="https://www.niagarainstitute.com/blog/workplace-communication-statistics" target="_blank">Niagara Institute. (2023). <em>Communication styles in the workplace: Global survey results.</em> https://www.niagarainstitute.com/blog/workplace-communication-statistics ↗</a>
+      <a class="ref-item" href="https://extension.psu.edu/effective-communication-in-the-workplace" target="_blank">Windon, S. (2022). <em>Effective communication in the workplace.</em> Penn State Extension. https://extension.psu.edu/effective-communication-in-the-workplace ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  WBUS1020 Business Communication &nbsp;·&nbsp; Macquarie University College &nbsp;·&nbsp; Term 1, 2026 &nbsp;·&nbsp; Group Multimodal Presentation
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress-bar').style.width = (scrollTop / docHeight * 100) + '%';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
